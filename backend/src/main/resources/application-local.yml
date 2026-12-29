@@ -1,0 +1,14 @@
+server:
+  servlet:
+    session:
+      cookie:
+        secure: false
+logging:
+  structured:
+    format:
+      console:
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
