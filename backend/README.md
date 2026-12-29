@@ -4,7 +4,7 @@ Java 21 · Spring Boot 3.5 · Gradle 8.14 · PostgreSQL 16 · Flyway · Spring S
 
 ## Run locally
 
-Requirements: JDK 21, the included Gradle 8.14.3 wrapper (downloads Gradle once), Docker Compose for PostgreSQL.
+Requirements: JDK 21, the included Gradle 8.14.3 wrapper (downloads Gradle once), a locally installed PostgreSQL server or Docker Compose for PostgreSQL.
 
 From the repository root, copy `.env.example` to `.env` and replace the password with a local-only value. Start PostgreSQL:
 
@@ -17,7 +17,9 @@ cd backend
 
 For PowerShell, set `$env:DATABASE_PASSWORD` to the same value used by Docker Compose. Set `$env:DATABASE_USER` and `$env:DATABASE_URL` if you changed them. Run `.\gradlew.bat bootRun --args="--spring.profiles.active=local"` from `backend`.
 
-Check `http://localhost:8080/actuator/health`. OpenAPI JSON (`/v3/api-docs`) and Swagger UI (`/swagger-ui/index.html`) require an authenticated session. `local` disables secure cookies for HTTP development only; production requires HTTPS. In deployment use same-origin routing for dashboard/API or explicitly configure DASHBOARD_ORIGIN. Credentials are supplied by environment; never commit .env.
+If PostgreSQL is already installed locally, start that instance instead of Docker Compose and set the datasource environment variables as needed (the defaults target `localhost:5432/originiq`). In IntelliJ, set `SPRING_PROFILES_ACTIVE=local` in the application's run configuration.
+
+Check `http://localhost:8080/actuator/health`. With the `local` profile, OpenAPI JSON (`/v3/api-docs`) and Swagger UI (`/swagger-ui/index.html`) are publicly accessible for local development; protected business endpoints still require an authenticated session and write requests retain CSRF protection. Documentation is disabled by default outside the `local` profile. Never activate `local` in production. `local` disables secure cookies for HTTP development only; production requires HTTPS. In deployment use same-origin routing for dashboard/API or explicitly configure DASHBOARD_ORIGIN. Credentials are supplied by environment; never commit .env.
 
 ```bash
 ./gradlew clean build

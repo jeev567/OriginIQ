@@ -7,3 +7,8 @@ logging:
   structured:
     format:
       console:
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true

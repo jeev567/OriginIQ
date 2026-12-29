@@ -16,6 +16,11 @@ spring:
   jackson:
     deserialization:
       fail-on-unknown-properties: true
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
 server:
   port: ${PORT:8080}
   shutdown: graceful

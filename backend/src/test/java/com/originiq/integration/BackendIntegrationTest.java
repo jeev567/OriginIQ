@@ -42,6 +42,12 @@ class BackendIntegrationTest {
     @Autowired JdbcTemplate jdbc;
 
     @Test
+    void documentationIsNotPublicOutsideLocalProfile() throws Exception {
+        mvc.perform(get("/swagger-ui/index.html")).andExpect(status().isUnauthorized());
+        mvc.perform(get("/v3/api-docs")).andExpect(status().isUnauthorized());
+    }
+
+    @Test
     void registrationLoginAndDemo() throws Exception {
         String email = register();
         mvc.perform(get("/api/v1/analytics/demo")).andExpect(status().isUnauthorized());
